@@ -29,6 +29,8 @@ module RedmineAutomatio
 
     # The answer is Markdown. An older Redmine may still write its comments in Textile.
     def for_comment(markdown, formatting = Setting.text_formatting)
+      # A comment runs macros such as {{include(Page)}}. A zero width space keeps those as text.
+      markdown = markdown.gsub(/\{(?=\{)/, "{\u200B")
       return markdown unless formatting == 'textile'
 
       # Bold before lists: afterwards "** " at the start of a line is a list of the second level.

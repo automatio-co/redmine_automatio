@@ -4,7 +4,7 @@ Redmine::Plugin.register :redmine_automatio do
   author_url 'https://automatio.ai'
   url 'https://github.com/automatio-co/redmine_automatio'
   description 'Research a question or check a text from an issue. An AI agent opens public web pages and answers with the sources.'
-  version '1.0.1'
+  version '1.0.2'
   requires_redmine version_or_higher: '6.0'
 
   settings default: { 'api_key' => '' }, partial: 'settings/automatio'

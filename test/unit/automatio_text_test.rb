@@ -8,6 +8,14 @@ class AutomatioTextTest < ActiveSupport::TestCase
                  RedmineAutomatio::Text.for_comment(markdown, 'textile')
   end
 
+  def test_a_comment_runs_no_macro
+    %w[common_mark textile].each do |formatting|
+      comment = RedmineAutomatio::Text.for_comment('See {{include(Wiki)}} and {{{{toc}}}}.', formatting)
+      assert_not_includes comment, '{{'
+      assert_includes comment, 'include(Wiki)'
+    end
+  end
+
   def test_the_words_of_a_refusal
     client = RedmineAutomatio::Client.new('k')
     client.stubs(:send_request).returns(stub(code: '402', body: '{"error":"No credits.","remedy":{"action":"Add some."}}', is_a?: false))
