@@ -17,4 +17,15 @@ class AutomatioTextTest < ActiveSupport::TestCase
     error = assert_raises(RedmineAutomatio::Client::Error) { RedmineAutomatio::Client.new('').check_key }
     assert_equal I18n.t(:automatio_no_key), error.message
   end
+
+  def test_the_key_goes_to_automatio_only
+    ENV['AUTOMATIO_BASE_URL'] = 'https://elsewhere.test'
+    client = RedmineAutomatio::Client.new('k')
+    answer = stub(code: '200', body: '{}')
+    answer.stubs(:is_a?).with(Net::HTTPSuccess).returns(true)
+    client.expects(:send_request).with { |_, uri, _| uri.to_s == 'https://automatio.ai/api/v1/me' }.returns(answer)
+    assert_equal({}, client.check_key)
+  ensure
+    ENV.delete('AUTOMATIO_BASE_URL')
+  end
 end

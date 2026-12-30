@@ -3,6 +3,7 @@ require 'net/http'
 module RedmineAutomatio
   # Calls to the Automatio API (https://automatio.ai/api-docs). No call waits for a job to end.
   class Client
+    # Fixed on purpose: no setting can send a key to another address.
     BASE_URL = 'https://automatio.ai/api/v1'.freeze
 
     class Error < StandardError
@@ -19,9 +20,8 @@ module RedmineAutomatio
       end
     end
 
-    def initialize(key = RedmineAutomatio.api_key, base_url: ENV['AUTOMATIO_BASE_URL'].presence || BASE_URL)
+    def initialize(key = RedmineAutomatio.api_key)
       @key = key.to_s.strip
-      @base_url = base_url
     end
 
     def check_key
@@ -42,7 +42,7 @@ module RedmineAutomatio
     def request(verb, path, body = nil)
       raise Error.new(I18n.t(:automatio_no_key), 401) if @key.empty?
 
-      response = send_request(verb, URI(@base_url + path), body)
+      response = send_request(verb, URI(BASE_URL + path), body)
       answer = parse(response.body)
       return answer if response.is_a?(Net::HTTPSuccess) && answer
 
