@@ -1,0 +1,16 @@
+<p>
+  <label for="settings_api_key"><%= l(:automatio_api_key) %></label>
+  <%= password_field_tag 'settings[api_key]', '', size: 60, autocomplete: 'off', placeholder: (l(:automatio_saved) if RedmineAutomatio.saved_key.present?) %>
+  <em class="info"><%= l(:automatio_key_info) %> <%= link_to 'automatio.ai/integrations', 'https://automatio.ai/integrations?tab=api-keys', target: '_blank', rel: 'noopener' %></em>
+</p>
+<% if RedmineAutomatio.saved_key.present? %>
+  <p>
+    <label for="settings_forget"><%= l(:automatio_forget) %></label>
+    <%= check_box_tag 'settings[forget]', '1' %>
+  </p>
+<% end %>
+<% if ENV['AUTOMATIO_API_KEY'].present? %><p><em class="info"><%= l(:automatio_from_env) %></em></p><% end %>
+<p><em class="info"><%= l(:automatio_module_info) %></em></p>
+<% if RedmineAutomatio.api_key.present? %>
+  <p><%= link_to l(:automatio_check_key), automatio_check_path, method: :post %></p>
+<% end %>

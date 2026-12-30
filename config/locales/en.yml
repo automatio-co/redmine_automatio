@@ -1,0 +1,32 @@
+en:
+  project_module_automatio: Automatio
+  permission_use_automatio: Use Automatio in issues
+  automatio_open: Research with Automatio
+  automatio_question: Your question, or a text to check
+  automatio_with_issue: Send the subject and description of this issue along
+  automatio_research: Research
+  automatio_check_text: Check facts
+  automatio_hint: An AI agent searches the web and opens public pages. What you type here is sent to automatio.ai. It takes from ten seconds to some minutes and spends credits of the API key.
+  automatio_to_comment: Put it in a comment
+  automatio_working: The agent is working. You can leave this page and come back.
+  automatio_long: The job still runs after 45 minutes. Its answer will be in the Automatio account of the API key.
+  automatio_offline: Redmine did not answer. Reload the page to go on.
+  automatio_empty: Write a question first.
+  automatio_too_long: "This text is too long. Use at most %{count} characters."
+  automatio_no_key: No Automatio API key is saved. An administrator adds it under Administration, Plugins.
+  automatio_bad_key: Automatio does not accept the API key. An administrator can save a new one under Administration, Plugins.
+  automatio_no_answer: Automatio could not be reached. Try again in a minute.
+  automatio_error_code: "Automatio answered with error %{code}. Try again in a minute."
+  automatio_private: The answer uses private data of the account owner. It can be read in Automatio.
+  automatio_no_text: The job ended without a written answer.
+  automatio_asks: The agent needs more details to go on. Ask again with more details.
+  automatio_stopped: The job was stopped.
+  automatio_failed: The job did not finish. Try again, or ask for less at once.
+  automatio_api_key: Automatio API key
+  automatio_saved: Saved. Leave empty to keep it.
+  automatio_forget: Delete the saved key
+  automatio_key_info: "Switch on agent runs for the key, limit it to the web tools and give it a credit limit. Make one at"
+  automatio_from_env: The key comes from AUTOMATIO_API_KEY in the environment of the server.
+  automatio_module_info: To use it, switch on the module Automatio in a project and give a role the permission "Use Automatio in issues".
+  automatio_check_key: Check the saved key
+  automatio_key_works: Automatio accepts the key.

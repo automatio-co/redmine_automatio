@@ -1,0 +1,7 @@
+.automatio label { display: block; }
+.automatio label.inline { display: inline; }
+.automatio textarea { width: 100%; box-sizing: border-box; }
+.automatio p { margin: 6px 0; }
+.automatio-hint { opacity: .75; font-size: .9em; }
+.automatio-state.error { color: #a00; }
+.automatio-answer { border-left: 3px solid #8b5cf6; padding-left: 12px; margin-top: 8px; }

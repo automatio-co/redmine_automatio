@@ -1,0 +1,28 @@
+<hr />
+<div id="automatio" class="automatio"
+     data-issue="<%= issue.id %>"
+     data-ask="<%= automatio_ask_path(issue) %>"
+     data-look="<%= automatio_look_path(issue) %>"
+     data-words="<%= { working: l(:automatio_working), long: l(:automatio_long), offline: l(:automatio_offline) }.to_json %>">
+  <p><a href="#automatio" class="automatio-open"><%= l(:automatio_open) %></a></p>
+  <form class="automatio-form" hidden>
+    <p>
+      <label for="automatio-text"><%= l(:automatio_question) %></label>
+      <textarea id="automatio-text" rows="3" maxlength="<%= RedmineAutomatio::Text::MAX %>"></textarea>
+    </p>
+    <p><label class="inline"><input type="checkbox" id="automatio-with"> <%= l(:automatio_with_issue) %></label></p>
+    <p>
+      <button type="submit" value="research"><%= l(:automatio_research) %></button>
+      <button type="submit" value="check"><%= l(:automatio_check_text) %></button>
+    </p>
+    <p class="automatio-hint"><%= l(:automatio_hint) %></p>
+  </form>
+  <p class="automatio-state" role="status"></p>
+  <div class="automatio-answer" hidden>
+    <div class="wiki"></div>
+    <p>
+      <% if issue.notes_addable? %><button type="button" class="automatio-comment"><%= l(:automatio_to_comment) %></button><% end %>
+      <button type="button" class="automatio-close"><%= l(:button_close) %></button>
+    </p>
+  </div>
+</div>
